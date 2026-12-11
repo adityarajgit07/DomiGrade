@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efff">
+  <title>DomiGrade — SGPA & CGPA Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">D</span><span><b>DomiGrade</b><small>SGPA & CGPA CALCULATOR</small></span></a>
+    <div class="top-actions"><span class="status"><i></i> Ready to calculate</span><button class="btn btn-ghost" id="resetBtn">Reset marks</button></div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div><div class="eyebrow"><span>✦</span> YOUR ACADEMIC COMPANION</div>
+        <h1>Make every mark<br><span>count.</span></h1>
+        <p>Calculate your semester performance with a clear, simple and beautifully organised workspace.</p>
+      </div>
+      <div class="hero-orb"><div class="orb-inner"><span>YOUR</span><strong>SGPA</strong><small>ONE STEP AT A TIME</small></div></div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card primary-card"><div class="summary-label">ESTIMATED SGPA <span>✦</span></div><div class="summary-value" id="sgpaValue">—<small>/ 10</small></div><div class="summary-foot" id="sgpaNote">Enter your marks to calculate</div></article>
+      <article class="summary-card"><div class="summary-label">TOTAL MARKS</div><div class="summary-value dark" id="marksValue">0<small> / 725</small></div><div class="summary-foot">Across all 7 subjects</div></article>
+      <article class="summary-card"><div class="summary-label">CREDITS COUNTED</div><div class="summary-value dark" id="creditsValue">0<small> / 22</small></div><div class="summary-foot">Based on selected credit mode</div></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><div class="eyebrow">01 / CALCULATION SETTINGS</div><h2>Choose your calculation mode</h2><p>Select how your theory and internal credits should be counted.</p></div></div>
+      <div class="mode-grid">
+        <label class="mode-option selected" id="separateLabel"><input type="radio" name="mode" value="separate" checked><span class="radio-dot"></span><span><b>Separate credits</b><small>Theory and internal grades are counted independently (3 + 1).</small></span><em>3 + 1</em></label>
+        <label class="mode-option" id="combinedLabel"><input type="radio" name="mode" value="combined"><span class="radio-dot"></span><span><b>Combined credits</b><small>One grade is calculated from the combined subject marks.</small></span><em>4 credits</em></label>
+      </div>
+      <div class="grading-row"><div><b>Grade boundaries</b><small>Editable grade-point scale used for this estimate.</small></div><button class="btn btn-soft" id="gradeSettingsBtn">Edit grading scale</button></div>
+      <div class="grade-editor hidden" id="gradeEditor">
+        <p>Enter the minimum percentage for each grade. Grade points are fixed as shown.</p>
+        <div class="grade-fields" id="gradeFields"></div>
+        <button class="btn btn-soft" id="saveGrades">Save grade scale</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head subject-heading"><div><div class="eyebrow">02 / MARKS ENTRY</div><h2>Your subjects</h2><p>Enter whole-number marks. Each field has its own maximum limit.</p></div><div class="total-pill"><span id="completedCount">0 / 7</span> subjects entered</div></div>
+      <div id="subjects" class="subjects"></div>
+      <div class="validation-note"><span>ⓘ</span> Marks are checked instantly. Values above the maximum, negative numbers and decimals are not accepted.</div>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="section-head"><div><div class="eyebrow">03 / RESULT SUMMARY</div><h2>Semester overview</h2><p>Your result updates as you enter valid marks.</p></div><button class="btn btn-primary" id="saveSemester">Save semester</button></div>
+      <div id="resultTable" class="result-table"><div class="empty-state">Your subject-wise result will appear here once you enter marks.</div></div>
+      <div class="cgpa-area">
+        <div><b>CGPA calculator</b><small>Save completed semesters, then calculate your cumulative GPA.</small></div>
+        <div class="cgpa-controls"><input id="semesterName" maxlength="30" placeholder="Semester name (e.g. Semester 1)"><button class="btn btn-soft" id="calculateCgpa">Calculate CGPA</button></div>
+        <div id="savedSemesters" class="saved-list"></div>
+        <div class="cgpa-result hidden" id="cgpaResult">CGPA: <strong>—</strong></div>
+      </div>
+    </section>
+    <footer><span>DomiGrade</span><span>Made for clearer academic planning · Verify official grade rules with your institute.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body></html>
